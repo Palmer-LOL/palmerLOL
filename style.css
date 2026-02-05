@@ -342,6 +342,14 @@ header p em {
 	font-size: 0.75rem;
 }
 
+.mode small.mode-calm {
+	display: none;
+}
+
+.mode-toggle a.toggle-cool {
+	display: none;
+}
+
 /* Calm down PLZ */
 .mode-toggle a.toggle-calm {
 	animation: calmGrow 120s steps(4, end) 1 forwards;
@@ -385,7 +393,6 @@ header p em {
 #cool:target ~ header .toggle-calm {
 	display: inline-block;
 }
-
 
 @keyframes blink {
 	0% {
