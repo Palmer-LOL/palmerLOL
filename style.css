@@ -219,7 +219,7 @@ body {
 		transform: translate3d(0, 0, 0);
 	}
 	to {
-		transform: translate3d(-6%, -100%, 0);
+		transform: translate3d(0, -100%, 0);
 	}
 }
 
@@ -372,6 +372,20 @@ header p em {
 #calm:target ~ header .toggle-cool {
 	display: inline;
 }
+
+#cool:target ~ header .mode-cool {
+	display: inline;
+}
+
+#cool:target ~ header .mode-calm,
+#cool:target ~ header .toggle-cool {
+	display: none;
+}
+
+#cool:target ~ header .toggle-calm {
+	display: inline-block;
+}
+
 
 @keyframes blink {
 	0% {
