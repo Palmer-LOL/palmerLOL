@@ -162,13 +162,22 @@ body {
 	opacity: 0.25;
 }
 
-.bg-far::before,
-.bg-far::after {
+.bg-far-scroll {
+	position: absolute;
+	inset: 0;
+
+	animation: starEscalateFar 180s linear 1 forwards;
+	will-change: transform, filter;
+}
+
+.bg-far-scroll::before,
+.bg-far-scroll::after {
 	content: "";
 	position: absolute;
 	left: 0;
 	width: 100%;
 	height: 100%;
+	top: 0;
 
 	background-image:
 		radial-gradient(
@@ -201,10 +210,7 @@ body {
 	will-change: transform;
 }
 
-.bg-far::before {
-	top: 0;
-}
-.bg-far::after {
+.bg-far-scroll::after {
 	top: 100%;
 }
 
@@ -217,16 +223,35 @@ body {
 	}
 }
 
+@keyframes starEscalateFar {
+	0% {
+		transform: scale(1) rotate(-0.25deg);
+		filter: none;
+	}
+	100% {
+		transform: scale(1.25) rotate(-1deg);
+		filter: brightness(1.15) contrast(1.15);
+	}
+}
+
 #calm:target ~ .bg .bg-scroll,
 #calm:target ~ .bg .bg-scroll::before,
-#calm:target ~ .bg .bg-scroll::after {
-	animation: none;
+#calm:target ~ .bg .bg-scroll::after,
+#calm:target ~ .bg .bg-far-scroll,
+#calm:target ~ .bg .bg-far-scroll::before,
+#calm:target ~ .bg .bg-far-scroll::after,
+#calm:target ~ header .toggle-calm {
+	animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.bg-scroll,
 	.bg-scroll::before,
-	.bg-scroll::after {
+	.bg-scroll::after,
+	.bg-far-scroll,
+	.bg-far-scroll::before,
+	.bg-far-scroll::after,
+	.mode-toggle a.toggle-calm {
 		animation: none;
 	}
 }
@@ -303,16 +328,24 @@ header p em {
 	opacity: 0.85;
 }
 
+.mode-toggle {
+	position: absolute;
+	top: 28px;
+	right: 12px;
+	margin: 0;
+	text-align: right;
+}
+
 .mode-toggle a {
-	margin-top: 6px;
+	display: inline-block;
+	margin-top: 4px;
 	font-size: 0.75rem;
 }
 
 /* Calm down PLZ */
 .mode-toggle a.toggle-calm {
-	animation: calmGrow 120s steps(4, end) infinite;
+	animation: calmGrow 120s steps(4, end) 1 forwards;
 	transform-origin: center;
-	display: inline-block;
 }
 
 .mode-calm,
