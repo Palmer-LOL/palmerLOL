@@ -53,13 +53,22 @@ body {
 	z-index: -1;
 }
 
-.bg::before,
-.bg::after {
+.bg-scroll {
+	position: absolute;
+	inset: 0;
+
+	animation: starEscalate 120s linear 1 forwards;
+	will-change: transform, filter;
+}
+
+.bg-scroll::before,
+.bg-scroll::after {
 	content: "";
 	position: absolute;
 	left: 0;
 	width: 100%;
 	height: 100%;
+	top: 0;
 
 	background-image:
 		radial-gradient(
@@ -98,35 +107,41 @@ body {
 	opacity: 0.6;
 
 	animation:
-		starEscalate 30s linear infinite,
+		starScroll 6s linear infinite,
 		starFlicker 1.5s steps(3, end) infinite;
 
 	will-change: transform;
 }
 
-.bg::before {
-	top: 0;
-}
-.bg::after {
+.bg-scroll::after {
 	top: 100%;
 	animation-delay: 0s, 1.2s;
 }
 
+@keyframes starScroll {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(0, -100%, 0);
+	}
+}
+
 @keyframes starEscalate {
 	0% {
-		transform: translate3d(0, 0, 0) scale(1) rotate(0.6deg);
+		transform: scale(1) rotate(0.6deg);
 		filter: none;
 	}
 	40% {
-		transform: translate3d(0, -40%, 0) scale(1.25) rotate(1.6deg);
+		transform: scale(1.25) rotate(1.6deg);
 		filter: brightness(1.1) contrast(1.05);
 	}
 	70% {
-		transform: translate3d(0, -70%, 0) scale(1.5) rotate(2.8deg);
+		transform: scale(1.5) rotate(2.8deg);
 		filter: brightness(1.25) contrast(1.2);
 	}
 	100% {
-		transform: translate3d(0, -100%, 0) scale(2) rotate(4deg);
+		transform: scale(2) rotate(4deg);
 		filter: brightness(1.4) contrast(1.4);
 	}
 }
@@ -147,13 +162,22 @@ body {
 	opacity: 0.25;
 }
 
-.bg-far::before,
-.bg-far::after {
+.bg-far-scroll {
+	position: absolute;
+	inset: 0;
+
+	animation: starEscalateFar 180s linear 1 forwards;
+	will-change: transform, filter;
+}
+
+.bg-far-scroll::before,
+.bg-far-scroll::after {
 	content: "";
 	position: absolute;
 	left: 0;
 	width: 100%;
 	height: 100%;
+	top: 0;
 
 	background-image:
 		radial-gradient(
@@ -186,10 +210,7 @@ body {
 	will-change: transform;
 }
 
-.bg-far::before {
-	top: 0;
-}
-.bg-far::after {
+.bg-far-scroll::after {
 	top: 100%;
 }
 
@@ -198,18 +219,39 @@ body {
 		transform: translate3d(0, 0, 0);
 	}
 	to {
-		transform: translate3d(-6%, -100%, 0);
+		transform: translate3d(0, -100%, 0);
 	}
 }
 
-#calm:target ~ .bg::before,
-#calm:target ~ .bg::after {
-	animation: none;
+@keyframes starEscalateFar {
+	0% {
+		transform: scale(1) rotate(-0.25deg);
+		filter: none;
+	}
+	100% {
+		transform: scale(1.25) rotate(-1deg);
+		filter: brightness(1.15) contrast(1.15);
+	}
+}
+
+#calm:target ~ .bg .bg-scroll,
+#calm:target ~ .bg .bg-scroll::before,
+#calm:target ~ .bg .bg-scroll::after,
+#calm:target ~ .bg .bg-far-scroll,
+#calm:target ~ .bg .bg-far-scroll::before,
+#calm:target ~ .bg .bg-far-scroll::after,
+#calm:target ~ header .toggle-calm {
+	animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.bg::before,
-	.bg::after {
+	.bg-scroll,
+	.bg-scroll::before,
+	.bg-scroll::after,
+	.bg-far-scroll,
+	.bg-far-scroll::before,
+	.bg-far-scroll::after,
+	.mode-toggle a.toggle-calm {
 		animation: none;
 	}
 }
@@ -286,16 +328,24 @@ header p em {
 	opacity: 0.85;
 }
 
+.mode-toggle {
+	position: absolute;
+	top: 28px;
+	right: 12px;
+	margin: 0;
+	text-align: right;
+}
+
 .mode-toggle a {
-	margin-top: 6px;
+	display: inline-block;
+	margin-top: 4px;
 	font-size: 0.75rem;
 }
 
 /* Calm down PLZ */
 .mode-toggle a.toggle-calm {
-	animation: calmGrow 120s steps(4, end) infinite;
+	animation: calmGrow 120s steps(4, end) 1 forwards;
 	transform-origin: center;
-	display: inline-block;
 }
 
 .mode-calm,
@@ -322,6 +372,20 @@ header p em {
 #calm:target ~ header .toggle-cool {
 	display: inline;
 }
+
+#cool:target ~ header .mode-cool {
+	display: inline;
+}
+
+#cool:target ~ header .mode-calm,
+#cool:target ~ header .toggle-cool {
+	display: none;
+}
+
+#cool:target ~ header .toggle-calm {
+	display: inline-block;
+}
+
 
 @keyframes blink {
 	0% {
