@@ -84,8 +84,9 @@ function renderSevenSegSvg(text) {
 	const gap = 6;
 	const pad = 8;
 
+	const labelH = 14; // vertical space for "VISITORS"
 	const width = pad * 2 + text.length * digitW + (text.length - 1) * gap;
-	const height = pad * 2 + digitH;
+	const height = pad * 2 + digitH + labelH;
 
 	// Segment geometry inside a digit box
 	const t = 5; // segment thickness
@@ -138,7 +139,7 @@ function renderSevenSegSvg(text) {
 	const digits = [...text].map((ch, i) => {
 		const mask = SEGMENTS[ch] || SEGMENTS["0"];
 		const dx = pad + i * (digitW + gap);
-		const dy = pad;
+		const dy = pad + labelH;
 
 		const segRects = order
 			.map((name, idx) => {
@@ -175,6 +176,20 @@ function renderSevenSegSvg(text) {
 
   <!-- scanlines -->
   <rect x="0" y="0" width="${width}" height="${height}" fill="url(#scan)" opacity="0.35"/>
+
+    <!-- label -->
+  <text
+    x="${width / 2}"
+    y="${pad + 10}"
+    text-anchor="middle"
+    font-family="monospace"
+    font-size="10"
+    letter-spacing="2"
+    fill="#39ff86"
+    opacity="0.75"
+    filter="url(#glow)">
+    VISITORS
+  </text>
 
   <!-- segments -->
   <g fill="#39ff86" filter="url(#glow)">
