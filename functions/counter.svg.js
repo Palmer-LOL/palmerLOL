@@ -127,20 +127,22 @@ function renderSevenSegSvg(text) {
 	const digitH = 44;
 	const gap = 6;
 	const pad = 8;
+	const bezel = 18;
 
 	const labelH = 24; // vertical space for "VISITORS"
-	const width = pad * 2 + text.length * digitW + (text.length - 1) * gap;
+	const width = pad * 2 + bezel * 2 + digitsW;
 	const height = pad * 2 + digitH + labelH;
 
 	const label = "VISITORS";
-	const px = 2; // increase for chunkiness in the future perhaps
+	const px = 2;
 	const labelRender = renderPixelText(label, 0, 0, {
 		pixel: px,
 		gap: 1,
 		tracking: 3,
 	});
+
 	const digitsW = text.length * digitW + (text.length - 1) * gap;
-	const digitsX = pad; // left edge of the first digit
+	const digitsX = pad + bezel;
 	const labelX = Math.round(digitsX + (digitsW - labelRender.width) / 2);
 	const labelY = pad + 2;
 
@@ -194,7 +196,7 @@ function renderSevenSegSvg(text) {
 
 	const digits = [...text].map((ch, i) => {
 		const mask = SEGMENTS[ch] || SEGMENTS["0"];
-		const dx = pad + i * (digitW + gap);
+		const dx = digitsX + i * (digitW + gap);
 		const dy = pad + labelH;
 
 		const segRects = order
