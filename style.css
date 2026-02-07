@@ -514,10 +514,15 @@ footer {
 		inset -1px -1px 0 var(--border-lo);
 	font-family: var(--mono);
 	color: var(--muted);
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 }
 
 footer p {
 	margin: 8px 0;
+	text-align: center;
 }
 
 footer little {
