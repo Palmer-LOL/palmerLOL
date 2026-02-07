@@ -1,0 +1,16 @@
+# The CSP exists just to keep the site honest - no third party resources, period.
+# `frame-Ancestors https:`  is there so anyone, anywhere, can frame or embed me, as stated in /LICENSE
+# (only with SSL tho, because what year is it c'mon)
+# Just do what the fuck you want to
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'none'; frame-ancestors https:; img-src 'self'; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; font-src 'none'; connect-src 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
