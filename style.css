@@ -520,9 +520,20 @@ footer p {
 	margin: 8px 0;
 }
 
+footer little {
+	font-size: 0.8rem;
+	opacity: 0.9;
+}
+
+footer tiny {
+	font-size: 0.7rem;
+	opacity: 0.85;
+}
+
 footer img {
 	vertical-align: middle;
 	margin-left: 8px;
+	margin-right: 8px;
 	image-rendering: pixelated;
 }
 
