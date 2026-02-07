@@ -134,13 +134,19 @@ function renderSevenSegSvg(text) {
 
 	const label = "VISITORS";
 	const px = 2; // increase for chunkiness in the future perhaps
+	const digitsWidth = text.length * digitW + (text.length - 1) * gap;
+	const labelY = pad + 2;
 	const labelRender = renderPixelText(label, 0, 0, {
 		pixel: px,
 		gap: 1,
 		tracking: 3,
 	});
-	const labelX = Math.round((width - labelRender.width) / 2);
-	const labelY = pad + 2;
+	const labelX = Math.round(pad + (digitsWidth - labelRender.width) / 2);
+	const centeredLabel = renderPixelText(label, labelX, labelY, {
+		pixel: px,
+		gap: 1,
+		tracking: 3,
+	});
 
 	// Segment geometry inside a digit box
 	const t = 5; // segment thickness
@@ -233,7 +239,7 @@ function renderSevenSegSvg(text) {
 
   <!-- label (bitmap) -->
   <g fill="#39ff86" opacity="0.78" filter="url(#glow)">
-    ${labelRender.svg}
+    ${centeredLabel.svg}
   </g>
 
   <!-- segments -->
