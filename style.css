@@ -514,6 +514,7 @@ footer {
 		inset -1px -1px 0 var(--border-lo);
 	font-family: var(--mono);
 	color: var(--muted);
+	text-align: center;
 }
 
 footer p {
