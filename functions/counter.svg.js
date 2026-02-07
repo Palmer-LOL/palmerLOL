@@ -86,7 +86,7 @@ function renderSevenSegSvg(text) {
 
 	const labelH = 14; // vertical space for "VISITORS"
 	const width = pad * 2 + text.length * digitW + (text.length - 1) * gap;
-	const height = pad * 2 + digitH + labelH;
+	const height = (pad * 2 + digitH + labelH) * 2;
 
 	// Segment geometry inside a digit box
 	const t = 5; // segment thickness
