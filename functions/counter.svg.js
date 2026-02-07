@@ -77,6 +77,50 @@ const SEGMENTS = {
 	9: [1, 1, 1, 1, 0, 1, 1],
 };
 
+// 5x7 bitmap font for: V I S T O R
+// Each string is 7 rows of 5 chars ('1' = pixel on, '0' = off)
+const PIX5x7 = {
+	V: ["10001", "10001", "10001", "10001", "01010", "01010", "00100"],
+	I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
+	S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
+	T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
+	O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+	R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+	" ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"],
+};
+
+function renderPixelText(text, x, y, options = {}) {
+	const {
+		pixel = 2, // pixel size in SVG units (bigger = chunkier)
+		gap = 1, // spacing between pixels
+		tracking = 2, // spacing between characters
+	} = options;
+
+	const rows = 7;
+	const cols = 5;
+
+	let cursorX = x;
+	let out = "";
+
+	for (const ch of text) {
+		const glyph = PIX5x7[ch] || PIX5x7[" "];
+
+		for (let r = 0; r < rows; r++) {
+			const row = glyph[r];
+			for (let c = 0; c < cols; c++) {
+				if (row[c] === "1") {
+					out += `<rect x="${cursorX + c * (pixel + gap)}" y="${y + r * (pixel + gap)}" width="${pixel}" height="${pixel}" rx="0.6" ry="0.6" />`;
+				}
+			}
+		}
+
+		cursorX += cols * (pixel + gap) + tracking;
+	}
+
+	const totalW = text.length * (cols * (pixel + gap) + tracking) - tracking;
+	return { svg: out, width: totalW, height: rows * (pixel + gap) - gap };
+}
+
 // Visual constants (tuned for a Geocities-ish LED vibe)
 function renderSevenSegSvg(text) {
 	const digitW = 26;
@@ -84,9 +128,19 @@ function renderSevenSegSvg(text) {
 	const gap = 6;
 	const pad = 8;
 
-	const labelH = 14; // vertical space for "VISITORS"
+	const labelH = 24; // vertical space for "VISITORS"
 	const width = pad * 2 + text.length * digitW + (text.length - 1) * gap;
-	const height = (pad * 2 + digitH + labelH) * 2;
+	const height = pad * 2 + digitH + labelH;
+
+	const label = "VISITORS";
+	const px = 2; // increase for chunkiness in the future perhaps
+	const labelRender = renderPixelText(label, 0, 0, {
+		pixel: px,
+		gap: 1,
+		tracking: 3,
+	});
+	const labelX = Math.round((width - labelRender.width) / 2);
+	const labelY = pad + 2;
 
 	// Segment geometry inside a digit box
 	const t = 5; // segment thickness
@@ -177,19 +231,10 @@ function renderSevenSegSvg(text) {
   <!-- scanlines -->
   <rect x="0" y="0" width="${width}" height="${height}" fill="url(#scan)" opacity="0.35"/>
 
-    <!-- label -->
-  <text
-    x="${width / 2}"
-    y="${pad + 10}"
-    text-anchor="middle"
-    font-family="monospace"
-    font-size="14"
-    letter-spacing="2"
-    fill="#39ff86"
-    opacity="0.75"
-    filter="url(#glow)">
-    VISITORS
-  </text>
+  <!-- label (bitmap) -->
+  <g fill="#39ff86" opacity="0.78" filter="url(#glow)">
+    ${labelRender.svg}
+  </g>
 
   <!-- segments -->
   <g fill="#39ff86" filter="url(#glow)">
