@@ -139,7 +139,9 @@ function renderSevenSegSvg(text) {
 		gap: 1,
 		tracking: 3,
 	});
-	const labelX = Math.round((width - labelRender.width) / 2);
+	const digitsW = text.length * digitW + (text.length - 1) * gap;
+	const digitsX = pad; // left edge of the first digit
+	const labelX = Math.round(digitsX + (digitsW - labelRender.width) / 2);
 	const labelY = pad + 2;
 
 	// Segment geometry inside a digit box
