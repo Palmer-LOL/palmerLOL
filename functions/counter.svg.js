@@ -183,7 +183,7 @@ function renderSevenSegSvg(text) {
     y="${pad + 10}"
     text-anchor="middle"
     font-family="monospace"
-    font-size="10"
+    font-size="14"
     letter-spacing="2"
     fill="#39ff86"
     opacity="0.75"
