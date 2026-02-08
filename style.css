@@ -295,6 +295,7 @@ header p {
 .render-track {
 	display: inline-flex;
 	white-space: nowrap;
+	column-gap: 18rem;
 	padding-inline-start: 100%;
 	animation: renderMarquee 30s linear infinite;
 	will-change: transform;
@@ -306,7 +307,7 @@ header p em {
 	font-family: var(--mono);
 	color: var(--accent-2);
 	text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
-	padding-inline-end: 7rem;
+	padding-inline-end: 0;
 }
 
 .uc {
