@@ -4,24 +4,24 @@
    ========================================================= */
 
 :root {
-	--bg: #030603;
-	--panel: #041006;
-	--panel-2: #020b04;
-	--panel-glass: rgba(4, 16, 6, 0.78);
-	--panel-2-glass: rgba(2, 11, 4, 0.7);
+	--bg: #121212;
+	--panel: #161616;
+	--panel-2: #0f0f0f;
+	--panel-glass: rgba(22, 22, 22, 0.78);
+	--panel-2-glass: rgba(15, 15, 15, 0.7);
 
-	--text: #d6ffd6;
-	--muted: #97d997;
+	--text: #ffe5d1;
+	--muted: #b9a898;
 
-	--link: #66ff66;
-	--link-visited: #9cff9c;
+	--link: #fc6f03;
+	--link-visited: #ff9f59;
 
-	--border: #1e5a2b;
-	--border-hi: #4cff77;
-	--border-lo: #06250f;
+	--border: #303030;
+	--border-hi: #fc6f03;
+	--border-lo: #6d2e00;
 
-	--accent: #19d319;
-	--accent-2: #00ff9c;
+	--accent: #fc6f03;
+	--accent-2: #ff9f59;
 
 	--mono:
 		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
@@ -302,7 +302,7 @@ header p em {
 	display: inline-block;
 	font-family: var(--mono);
 	color: var(--accent-2);
-	text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
+	text-shadow: 0 0 10px rgba(252, 111, 3, 0.3);
 	padding-inline-start: 100%;
 	animation: renderMarquee 22s linear infinite;
 	will-change: transform;
@@ -699,8 +699,8 @@ footer img {
 /* stack nav on small screens */
 @media (max-width: 820px) {
 	:root {
-		--panel-glass: rgba(4, 16, 6, 0.58);
-		--panel-2-glass: rgba(2, 11, 4, 0.5);
+		--panel-glass: rgba(22, 22, 22, 0.58);
+		--panel-2-glass: rgba(15, 15, 15, 0.5);
 	}
 
 	main {

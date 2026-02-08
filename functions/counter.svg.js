@@ -231,19 +231,19 @@ function renderSevenSegSvg(text) {
   </defs>
 
   <!-- background -->
-  <rect x="0" y="0" width="${width}" height="${height}" rx="6" ry="6" fill="#07090d"/>
-  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="5" ry="5" fill="none" stroke="#1b2633" opacity="0.8"/>
+  <rect x="0" y="0" width="${width}" height="${height}" rx="6" ry="6" fill="#121212"/>
+  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="5" ry="5" fill="none" stroke="#303030" opacity="0.8"/>
 
   <!-- scanlines -->
   <rect x="0" y="0" width="${width}" height="${height}" fill="url(#scan)" opacity="0.35"/>
 
   <!-- label (bitmap) -->
-  <g fill="#39ff86" opacity="0.78" filter="url(#glow)">
+  <g fill="#ff9f59" opacity="0.78" filter="url(#glow)">
     ${centeredLabel.svg}
   </g>
 
   <!-- segments -->
-  <g fill="#39ff86" filter="url(#glow)">
+  <g fill="#fc6f03" filter="url(#glow)">
     ${digits.join("\n    ")}
   </g>
 </svg>`;
