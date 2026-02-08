@@ -7,6 +7,8 @@
 	--bg: #030603;
 	--panel: #041006;
 	--panel-2: #020b04;
+	--panel-glass: rgba(4, 16, 6, 0.78);
+	--panel-2-glass: rgba(2, 11, 4, 0.7);
 
 	--text: #d6ffd6;
 	--muted: #97d997;
@@ -265,7 +267,11 @@ footer {
 
 header {
 	padding: 14px 16px;
-	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	background: linear-gradient(
+		180deg,
+		var(--panel-glass),
+		var(--panel-2-glass)
+	);
 	border: 2px solid var(--border);
 	position: relative;
 	box-shadow:
@@ -493,7 +499,11 @@ main {
 /* Left "frame" */
 nav {
 	padding: 12px 12px;
-	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	background: linear-gradient(
+		180deg,
+		var(--panel-glass),
+		var(--panel-2-glass)
+	);
 	border: 2px solid var(--border);
 	box-shadow:
 		inset 1px 1px 0 var(--border-hi),
@@ -502,7 +512,11 @@ nav {
 
 .nav-shell {
 	padding: 12px 12px;
-	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	background: linear-gradient(
+		180deg,
+		var(--panel-glass),
+		var(--panel-2-glass)
+	);
 	border: 2px solid var(--border);
 	box-shadow:
 		inset 1px 1px 0 var(--border-hi),
@@ -601,7 +615,11 @@ body.nav-frame-doc {
 /* Right "frame" */
 main section {
 	padding: 16px 18px;
-	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	background: linear-gradient(
+		180deg,
+		var(--panel-glass),
+		var(--panel-2-glass)
+	);
 	border: 2px solid var(--border);
 	box-shadow:
 		inset 1px 1px 0 var(--border-hi),
@@ -639,7 +657,11 @@ a:focus-visible {
 /* Footer */
 footer {
 	padding: 12px 16px;
-	background: linear-gradient(180deg, var(--panel), var(--panel-2));
+	background: linear-gradient(
+		180deg,
+		var(--panel-glass),
+		var(--panel-2-glass)
+	);
 	border: 2px solid var(--border);
 	box-shadow:
 		inset 1px 1px 0 var(--border-hi),
@@ -676,6 +698,11 @@ footer img {
 
 /* stack nav on small screens */
 @media (max-width: 820px) {
+	:root {
+		--panel-glass: rgba(4, 16, 6, 0.58);
+		--panel-2-glass: rgba(2, 11, 4, 0.5);
+	}
+
 	main {
 		grid-template-columns: 1fr;
 		opacity: 75;
