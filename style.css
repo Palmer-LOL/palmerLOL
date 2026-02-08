@@ -293,18 +293,20 @@ header p {
 }
 
 .render-track {
-	display: inline-block;
+	display: inline-flex;
 	white-space: nowrap;
+	padding-inline-start: 100%;
 	animation: renderMarquee 30s linear infinite;
 	will-change: transform;
 }
 
 header p em {
 	display: inline-block;
+	flex: 0 0 auto;
 	font-family: var(--mono);
 	color: var(--accent-2);
 	text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
-	padding-inline-end: 3rem;
+	padding-inline-end: 7rem;
 }
 
 .uc {
