@@ -369,6 +369,11 @@ header p em {
 	display: none;
 }
 
+.state-link-calm,
+.state-link-cool {
+	display: none;
+}
+
 #calm:target ~ header .uc {
 	animation: none;
 }
@@ -394,6 +399,18 @@ header p em {
 	display: inline;
 }
 
+#calm:target ~ main .state-link-default,
+#calm:target ~ footer .state-link-default,
+#calm:target ~ main .state-link-cool,
+#calm:target ~ footer .state-link-cool {
+	display: none;
+}
+
+#calm:target ~ main .state-link-calm,
+#calm:target ~ footer .state-link-calm {
+	display: inline;
+}
+
 #cool:target ~ header .mode-cool {
 	display: inline;
 }
@@ -405,6 +422,18 @@ header p em {
 
 #cool:target ~ header .toggle-calm {
 	display: inline-block;
+}
+
+#cool:target ~ main .state-link-default,
+#cool:target ~ footer .state-link-default,
+#cool:target ~ main .state-link-calm,
+#cool:target ~ footer .state-link-calm {
+	display: none;
+}
+
+#cool:target ~ main .state-link-cool,
+#cool:target ~ footer .state-link-cool {
+	display: inline;
 }
 
 @keyframes blink {
