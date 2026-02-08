@@ -48,22 +48,23 @@
 
 		<!-- Main layout: navigation + content -->
 		<main>
-			<nav>
-				<ul>
-					<li><strong>Home</strong></li>
-					<li><!a href="about.html">About palmer.LOL</a></li>
-					<li><!a href="projects.html">Projects</a></li>
-					<li><!a href="microsites.html">Digital Tenets</a></li>
-					<li><!a href="links.html">Links</a></li>
-					<li><!a href="images.html">Images</a></li>
-					<li><!a href="guestbook.html">Guestbook</a></li>
-					<<li><small>
-						<a class="state-link state-link-default" href="colophon.html">Colophon</a>
-						<a class="state-link state-link-calm" href="colophon.html#calm">Colophon</a>
-						<a class="state-link state-link-cool" href="colophon.html#cool">Colophon</a>
-					</li></small>
-				</ul>
-			</nav>
+			<aside class="nav-shell">
+				<iframe
+					class="nav-embed nav-embed-default"
+					title="Site navigation"
+					src="nav.html"
+				></iframe>
+				<iframe
+					class="nav-embed nav-embed-calm"
+					title="Site navigation calm"
+					src="nav.html#calm"
+				></iframe>
+				<iframe
+					class="nav-embed nav-embed-cool"
+					title="Site navigation cool"
+					src="nav.html#cool"
+				></iframe>
+			</aside>
 
 			<section>
 				<h2>Welcome</h2>

@@ -47,40 +47,43 @@
 		</header>
 
 		<main>
-			<nav>
-				<ul>
-					<li>
-						<a class="state-link state-link-default" href="index.html">Home</a>
-						<a class="state-link state-link-calm" href="index.html#calm">Home</a>
-						<a class="state-link state-link-cool" href="index.html#cool">Home</a>
-					</li>
-					<li><strong>Colophon</strong></li>
-					<li><!a href="about.html">About Eric</a></li>
-					<li><!a href="projects.html">Projects</a></li>
-					<li><!a href="microsites.html">Micro-sites</a></li>
-					<li><!a href="links.html">Links</a></li>
-					<li><!a href="images.html">Images</a></li>
-					<li><!a href="guestbook.html">Guestbook</a></li>
-				</ul>
-			</nav>
+			<aside class="nav-shell">
+				<iframe
+					class="nav-embed nav-embed-default"
+					title="Site navigation"
+					src="nav.html"
+				></iframe>
+				<iframe
+					class="nav-embed nav-embed-calm"
+					title="Site navigation calm"
+					src="nav.html#calm"
+				></iframe>
+				<iframe
+					class="nav-embed nav-embed-cool"
+					title="Site navigation cool"
+					src="nav.html#cool"
+				></iframe>
+			</aside>
 
 			<section>
 				<h2>Colophon</h2>
 
 				<p>
-					This page is hand-authored HTML and CSS, no build steps, no client
-					JavaScript, and no third-party resources.
+					This page is hand-authored HTML and CSS, no build steps, no
+					client JavaScript, and no third-party resources.
 				</p>
 
 				<p>
-					Mode state is explicit and inspectable through the URL fragment:
-					<code>#calm</code> pauses motion, while <code>#cool</code> keeps the
-					escalating sparkle nonsense alive.
+					Mode state is explicit and inspectable through the URL
+					fragment:
+					<code>#calm</code> pauses motion, while
+					<code>#cool</code> keeps the escalating sparkle nonsense
+					alive.
 				</p>
 
 				<p>
-					Everything here is meant to be readable in View Source and easy to
-					tinker with.
+					Everything here is meant to be readable in View Source and
+					easy to tinker with.
 				</p>
 			</section>
 		</main>
@@ -104,7 +107,9 @@
 
 			<p>
 				<tiny>
-					No Rights Reserved.<a href="COPYING.txt"><img src="wtfplbadge.png" /></a>
+					No Rights Reserved.<a href="COPYING.txt"
+						><img src="wtfplbadge.png"
+					/></a>
 					Updated: 2/8/26</tiny
 				>
 			</p>
