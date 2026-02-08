@@ -292,22 +292,14 @@ header p {
 	white-space: nowrap;
 }
 
-.render-track {
-	display: inline-flex;
-	white-space: nowrap;
-	column-gap: 18rem;
-	padding-inline-start: 100%;
-	animation: renderMarquee 30s linear infinite;
-	will-change: transform;
-}
-
 header p em {
 	display: inline-block;
-	flex: 0 0 auto;
 	font-family: var(--mono);
 	color: var(--accent-2);
 	text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
-	padding-inline-end: 0;
+	padding-inline-start: 100%;
+	animation: renderMarquee 22s linear infinite;
+	will-change: transform;
 }
 
 .uc {
@@ -386,7 +378,7 @@ header p em {
 	animation: none;
 }
 
-#calm:target ~ header .render-track {
+#calm:target ~ header .render-marquee em {
 	animation: none;
 	transform: translate3d(0, 0, 0);
 }
@@ -472,11 +464,11 @@ header p em {
 @media (prefers-reduced-motion: reduce) {
 	.uc,
 	.mode-toggle a.toggle-calm,
-	.render-track {
+	.render-marquee em {
 		animation: none;
 	}
 
-	.render-track {
+	.render-marquee em {
 		transform: translate3d(0, 0, 0);
 	}
 }
@@ -486,7 +478,7 @@ header p em {
 		transform: translate3d(0, 0, 0);
 	}
 	to {
-		transform: translate3d(-50%, 0, 0);
+		transform: translate3d(-200%, 0, 0);
 	}
 }
 
