@@ -286,12 +286,20 @@ header p {
 	color: var(--muted);
 }
 
-/*  to-do: make welcome line scroll marquee style, put in em */
+/* Marquee lane keeps the text clipped while it scrolls */
+.render-marquee {
+	overflow: hidden;
+	white-space: nowrap;
+}
+
 header p em {
 	display: inline-block;
 	font-family: var(--mono);
 	color: var(--accent-2);
 	text-shadow: 0 0 10px rgba(102, 255, 204, 0.2);
+	padding-inline: 100%;
+	animation: renderMarquee 12s linear infinite;
+	will-change: transform;
 }
 
 .uc {
@@ -365,6 +373,11 @@ header p em {
 	animation: none;
 }
 
+#calm:target ~ header .render-marquee em {
+	animation: none;
+	transform: translate3d(0, 0, 0);
+}
+
 #calm:target ~ header .mode-cool {
 	display: none;
 }
@@ -421,8 +434,22 @@ header p em {
 /* Be kind to humans */
 @media (prefers-reduced-motion: reduce) {
 	.uc,
-	.mode-toggle a.toggle-calm {
+	.mode-toggle a.toggle-calm,
+	.render-marquee em {
 		animation: none;
+	}
+
+	.render-marquee em {
+		transform: translate3d(0, 0, 0);
+	}
+}
+
+@keyframes renderMarquee {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-200%, 0, 0);
 	}
 }
 
