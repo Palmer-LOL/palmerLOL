@@ -610,8 +610,8 @@ footer img {
 	position: absolute;
 	right: 10px;
 	bottom: 8px;
-	width: 48px;
-	height: 48px;
+	width: 64px;
+	height: 64px;
 	margin: 0;
 	image-rendering: pixelated;
 }
@@ -635,8 +635,9 @@ footer img {
 		margin-top: 6px;
 	}
 	.footer-incogo {
-		width: 40px;
-		height: 40px;
+		width: 44px;
+		height: 44px;
+		top: 8px;
 	}
 }
 
