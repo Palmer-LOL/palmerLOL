@@ -8,6 +8,8 @@
 			3. Keep background/mode/header shell and nav structure unchanged.
 			4. Put page-specific content only inside the main <section>.
 			5. Add your new page link to the nav list in all pages for consistency.
+			6. Keep `Updated: <span data-auto-updated>...</span>` in footer.
+			   Middleware auto-rewrites it from `/build-meta.json`; no per-page middleware edits needed.
 		-->
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
