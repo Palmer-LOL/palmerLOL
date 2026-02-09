@@ -100,7 +100,7 @@
 			<p>
 				<tiny>
 					No Rights Reserved.<a href="COPYING.txt"><img src="wtfplbadge.png" /></a>
-					Updated: REPLACE_M_D_YY</tiny
+					Updated: <span data-auto-updated>REPLACE_M_D_YY</span></tiny
 				>
 			</p>
 		</footer>
