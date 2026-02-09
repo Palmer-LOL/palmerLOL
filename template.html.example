@@ -66,7 +66,7 @@
 						<li><a href="colophon.html">Colophon</a></li>
 						<li><span aria-disabled="true">Digital Tenets</span></li>
 						<li><span aria-disabled="true">Links</span></li>
-						<li><span aria-disabled="true">About palmer.LOL</span></li>
+						<li><span aria-disabled="true">About palmer.lol</span></li>
 						<li><span aria-disabled="true">Guestbook</span></li>
 					</ul>
 				</nav>
@@ -93,9 +93,10 @@
 			</p>
 
 			<p>
+			<p>
 				<little>
-					Contact the
-					<a href="mailto:eric@palmer.lol">webmaster</a>
+					<a href="mailto:eric@palmer.lol">Webmaster</a> |
+					<a href="https://blog.palmer.lol/">Blog</a>
 				</little>
 			</p>
 
@@ -105,6 +106,13 @@
 					Updated: <span data-auto-updated>REPLACE_M_D_YY</span></tiny
 				>
 			</p>
+			<img
+				class="footer-incogo"
+				src="incogorange128.png"
+				alt="incognito incogorange"
+				width="48"
+				height="48"
+			/>
 		</footer>
 	</body>
 </html>
