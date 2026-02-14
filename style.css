@@ -649,3 +649,43 @@ footer img {
 		transition: none !important;
 	}
 }
+
+/* About/links hub cards keep external profile links scan-friendly */
+.link-hub {
+	list-style: none;
+	padding: 0;
+	margin: 14px 0 0;
+	display: grid;
+	gap: 10px;
+}
+
+.link-hub li {
+	margin: 0;
+}
+
+.link-hub a {
+	display: block;
+	padding: 12px;
+	border: 2px dashed var(--border);
+	background: rgba(252, 111, 3, 0.08);
+	text-decoration: none;
+}
+
+.link-hub a strong {
+	display: block;
+	font-size: 1rem;
+	letter-spacing: 0.02em;
+}
+
+.link-hub a span {
+	display: block;
+	margin-top: 4px;
+	color: var(--muted);
+	font-size: 0.9rem;
+}
+
+.link-hub a:hover,
+.link-hub a:focus-visible {
+	border-color: var(--border-hi);
+	background: rgba(252, 111, 3, 0.14);
+}
