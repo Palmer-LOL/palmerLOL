@@ -64,37 +64,44 @@
 				<h2>Colophon</h2>
 
 				<p>
-					This site is hand-authored HTML and CSS. There is no client-side JavaScript,
-					no third-party resources, and no surprise requests to somebody else’s
-					servers.
+					This site is hand-authored HTML and CSS. There is no
+					client-side JavaScript, no third-party resources, and no
+					surprise requests to somebody else’s servers.
 				</p>
 
 				<p>
-					“Modes” are explicit and inspectable through the URL fragment:
-					<code>#calm</code> pauses motion, while <code>#cool</code> keeps the
-					escalating sparkle nonsense alive. The state lives in the URL, not in hidden
-					storage.
+					“Modes” are explicit and inspectable through the URL
+					fragment:
+					<code>#calm</code> pauses motion, while
+					<code>#cool</code> keeps the escalating sparkle nonsense
+					alive. The state lives in the URL, not in hidden storage.
 				</p>
 
 				<p>
-					The site does require a bit of JavaScript, which runs only on the server via
-					Cloudflare Pages Functions, and never interacts with you the visitor.
-					<code>/counter.svg</code> is generated server-side and backed by an R2 object
-					(a plain text counter). Every request increments the number — no cookies, no
-					identifiers, no bot filtering, no “analytics.”
+					The site does require a bit of JavaScript, which runs only
+					on the server via Cloudflare Pages Functions, and never
+					interacts with you the visitor.
+					<code>/counter.svg</code> is generated server-side and
+					backed by an R2 object (a plain text counter). Every request
+					increments the number — no cookies, no identifiers, no bot
+					filtering, no “analytics.”
 				</p>
 
 				<p>
-					The “Updated:” stamp is also handled by a server-side script - a Pages middleware function rewrites
-					HTML responses at the edge, replacing any element marked
-					<code>data-auto-updated</code> with the current deploy date - necessary because I'd forget it too often to keep that field relevant otherwise.
-					View Source still shows the marker, because that’s the point.
+					The “Updated:” stamp is also handled by a server-side script
+					- a Pages middleware function rewrites HTML responses at the
+					edge, replacing any element marked
+					<code>data-auto-updated</code> with the current deploy date
+					- necessary because I'd forget it too often to keep that
+					field relevant otherwise. View Source still shows the
+					marker, because that’s the point.
 				</p>
 
 				<p>
-					Design, style, and direction are mine. Most of the implementation work was
-					done with AI assistance under my guidance — and I’d rather be explicit about
-					that than quietly imply I personally typed every line.
+					Design, style, and direction are mine. Most of the
+					implementation work was done with AI assistance under my
+					guidance — and I’d rather be explicit about that than
+					quietly imply I personally typed every line.
 				</p>
 			</section>
 		</main>
@@ -118,10 +125,10 @@
 
 			<p>
 				<tiny>
-					No Rights Reserved.<a href="COPYING.txt"
-						><img src="wtfplbadge.png"
+					No Rights Reserved.<a href="https://wtfpl.net/about/"
+						><img src="wtfplbadge.png" alt="WTFPL"
 					/></a>
-					Updated: <span data-auto-updated>2/8/26</span></tiny
+					Updated: <span data-auto-updated>2/7/26</span></tiny
 				>
 			</p>
 			<img
